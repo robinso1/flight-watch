@@ -24,12 +24,12 @@
   },
   "EVN-DME|2026-12-20": {
    "alerted": null,
-   "last": 41043,
+   "last": 41042,
    "min": 20993
   },
   "EVN-DME|2026-12-21": {
    "alerted": null,
-   "last": 30897,
+   "last": 29052,
    "min": 16613
   },
   "EVN-DME|2026-12-22": {
@@ -44,17 +44,17 @@
   },
   "EVN-VKO|2026-12-20": {
    "alerted": null,
-   "last": 25363,
+   "last": 23518,
    "min": 17587
   },
   "EVN-VKO|2026-12-21": {
    "alerted": null,
-   "last": 29053,
+   "last": 29052,
    "min": 17587
   },
   "EVN-VKO|2026-12-22": {
    "alerted": null,
-   "last": 21674,
+   "last": 19829,
    "min": 15594
   },
   "EVN-VKO|2026-12-23": {
@@ -84,8 +84,8 @@
   },
   "TBS-LED|2026-12-23": {
    "alerted": null,
-   "last": 32385,
-   "min": 35885
+   "last": 32384,
+   "min": 35884
   },
   "VKO-EVN|2026-12-15": {
    "alerted": 13236,
