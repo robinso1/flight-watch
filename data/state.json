@@ -24,7 +24,7 @@
   },
   "EVN-DME|2026-12-20": {
    "alerted": null,
-   "last": 32478,
+   "last": 34307,
    "min": 20993
   },
   "EVN-DME|2026-12-21": {
@@ -34,22 +34,22 @@
   },
   "EVN-DME|2026-12-22": {
    "alerted": null,
-   "last": 19670,
+   "last": 19669,
    "min": 15594
   },
   "EVN-DME|2026-12-23": {
    "alerted": null,
-   "last": 14655,
+   "last": 16010,
    "min": 15594
   },
   "EVN-VKO|2026-12-20": {
    "alerted": null,
-   "last": 19693,
+   "last": 23329,
    "min": 17587
   },
   "EVN-VKO|2026-12-21": {
    "alerted": null,
-   "last": 21500,
+   "last": 25158,
    "min": 17587
   },
   "EVN-VKO|2026-12-22": {
