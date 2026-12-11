@@ -24,7 +24,7 @@
   },
   "EVN-DME|2026-12-20": {
    "alerted": null,
-   "last": 45837,
+   "last": 43087,
    "min": 20993
   },
   "EVN-DME|2026-12-21": {
@@ -49,12 +49,12 @@
   },
   "EVN-VKO|2026-12-21": {
    "alerted": null,
-   "last": 21543,
+   "last": 21544,
    "min": 17587
   },
   "EVN-VKO|2026-12-22": {
    "alerted": null,
-   "last": 17877,
+   "last": 19710,
    "min": 15594
   },
   "EVN-VKO|2026-12-23": {
