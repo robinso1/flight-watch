@@ -49,12 +49,12 @@
   },
   "EVN-VKO|2026-12-21": {
    "alerted": null,
-   "last": 14543,
-   "min": 17043
+   "last": 15905,
+   "min": 17587
   },
   "EVN-VKO|2026-12-22": {
    "alerted": null,
-   "last": 10465,
+   "last": 11815,
    "min": 12965
   },
   "EVN-VKO|2026-12-23": {
@@ -84,7 +84,7 @@
   },
   "TBS-LED|2026-12-23": {
    "alerted": null,
-   "last": 21061,
+   "last": 21156,
    "min": 24472
   },
   "VKO-EVN|2026-12-15": {
@@ -118,7 +118,7 @@
   "combo_min": 22491,
   "digest_date": "2026-11-06",
   "empty_streak": 0,
-  "fail_streak": 2,
+  "fail_streak": 0,
   "started": true
  }
 }
