@@ -54,12 +54,12 @@
   },
   "EVN-VKO|2026-12-22": {
    "alerted": null,
-   "last": 14504,
-   "min": 12965
+   "last": 10425,
+   "min": 12925
   },
   "EVN-VKO|2026-12-23": {
    "alerted": null,
-   "last": 13144,
+   "last": 10425,
    "min": 12903
   },
   "LED-EVN|2026-12-17": {
