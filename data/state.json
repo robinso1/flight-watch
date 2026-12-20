@@ -54,7 +54,7 @@
   },
   "EVN-VKO|2026-12-22": {
    "alerted": null,
-   "last": 10425,
+   "last": 11787,
    "min": 12925
   },
   "EVN-VKO|2026-12-23": {
@@ -118,7 +118,7 @@
   "combo_min": 22491,
   "digest_date": "2026-11-06",
   "empty_streak": 0,
-  "fail_streak": 11,
+  "fail_streak": 4,
   "started": true
  }
 }
