@@ -50,18 +50,20 @@
   },
   "EVN-VKO|2026-12-21": {
    "alerted": null,
-   "last": 10424,
-   "min": 12924
+   "last": 10396,
+   "min": 12896
   },
   "EVN-VKO|2026-12-22": {
-   "alerted": null,
-   "last": 10424,
-   "min": 12924
+   "alerted": 11088,
+   "last": 8588,
+   "lvl": 1,
+   "min": 11088
   },
   "EVN-VKO|2026-12-23": {
-   "alerted": null,
-   "last": 10399,
-   "min": 12899
+   "alerted": 10184,
+   "last": 7684,
+   "lvl": 2,
+   "min": 10184
   },
   "LED-EVN|2026-12-17": {
    "alerted": null,
