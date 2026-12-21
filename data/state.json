@@ -38,9 +38,10 @@
    "min": 12924
   },
   "EVN-DME|2026-12-23": {
-   "alerted": null,
-   "last": 11783,
-   "min": 12925
+   "alerted": 11088,
+   "last": 8588,
+   "lvl": 1,
+   "min": 11088
   },
   "EVN-VKO|2026-12-20": {
    "alerted": null,
@@ -118,7 +119,7 @@
   "combo_min": 22491,
   "digest_date": "2026-11-06",
   "empty_streak": 0,
-  "fail_streak": 1,
+  "fail_streak": 0,
   "started": true
  }
 }
