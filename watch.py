@@ -390,12 +390,18 @@ def run(cfg):
     # общий сбой источника
     if total_req and len(errors) == total_req:
         meta["fail_streak"] = meta.get("fail_streak", 0) + 1
-        if meta["fail_streak"] == 3:
-            tg_send(msg.notice("⚠️", "Google Flights не отвечает", "Уже 3 проверки подряд. Пример ошибки: " + errors[0]), html=True)
+        meta["ok_streak"] = 0
+        # капча у Google из облака бывает часто и проходит сама, поэтому тревога только после 3 часов сплошного отказа
+        if meta["fail_streak"] >= 18 and not meta.get("down_alerted"):
+            tg_send(msg.notice("⚠️", "Google Flights не отвечает", "Уже 3 часа подряд. Пример ошибки: " + errors[0]), html=True)
+            meta["down_alerted"] = True
     else:
-        if meta.get("fail_streak", 0) >= 3:
-            tg_send(msg.notice("✅", "Google Flights снова отвечает"), html=True)
         meta["fail_streak"] = 0
+        meta["ok_streak"] = meta.get("ok_streak", 0) + 1
+        # «снова отвечает» только если была тревога и источник стабильно работает час
+        if meta.get("down_alerted") and meta["ok_streak"] >= 6:
+            tg_send(msg.notice("✅", "Google Flights снова отвечает"), html=True)
+            meta["down_alerted"] = False
 
     # источник отвечает, но рейсов нет
     if total_req and not errors and not cheapest:
