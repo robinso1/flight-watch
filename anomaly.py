@@ -162,7 +162,7 @@ def run(c, token, data_dir, offers, notify, fetch=None):
     for o in good:
         groups.setdefault(f"{o['_origin']}-{o['destination']}", []).append(o)
 
-    found, rt_cands = [], []
+    found, rt_cands, near = [], [], []
     for gk, lst in groups.items():
         origin, dest = gk.split("-")
         prices = [o["value"] for o in lst]
@@ -204,6 +204,8 @@ def run(c, token, data_dir, offers, notify, fetch=None):
             norm = norm or ab.get("norm")
         else:
             hit = bool(norm) and best["value"] <= norm * limit and best["value"] <= cap
+        if norm:
+            near.append((best["value"] / norm, limit, gk, best["value"], round(norm), src))
         if hit:
             key = f"{gk}|{best['depart_date']}"
             prev = alerted.get(key)
@@ -269,6 +271,9 @@ def run(c, token, data_dir, offers, notify, fetch=None):
         sent += 1
 
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    near.sort(key=lambda x: x[0] / x[1])  # для логов: насколько близко лучшие цены к порогу
+    for r, lim, gk, v, n, src in near[:6]:
+        print(f"  {gk}: {v} при норме {n} ({src}), {r:.0%} при пороге {lim:.0%}")
     print(f"Предложений: {len(offers)}, после фильтра: {len(good)}, направлений: {len(groups)}, аномалий: {len(found)}, отправлено: {sent}")
     return found
 

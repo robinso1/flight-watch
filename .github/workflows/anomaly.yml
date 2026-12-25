@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -67,10 +67,15 @@ jobs:
             --data-urlencode "chat_id=${TG_CHAT}" \
             --data-urlencode "text=⚠️ Сбой бота (аномалии). Подробности: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || true
 
+  next:
+    # расписание GitHub срабатывает лишь 3-4 раза в день, поэтому цепочка держит ежечасный ритм сама;
+    # cron выше остается запасным и перезапустит ее, если она оборвется
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
       - name: Запустить следующий час
-        # расписание GitHub срабатывает лишь 3-4 раза в день, поэтому цепочка держит ежечасный ритм сама;
-        # cron выше остается запасным и перезапустит ее, если она оборвется
-        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
