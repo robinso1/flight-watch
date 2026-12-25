@@ -393,7 +393,7 @@
     "min_rate": 7,
     "bad_rate": 6,
     "ratio": 0.65,
-    "max_price": 150000,
+    "max_price": 100000,
     "min_days": 7,
     "history_days": 30,
     "hist_from": "2027-01-09",
@@ -401,6 +401,7 @@
     "note": "цены за двоих с перелетом; hist_from: новогодний пик в норму не берем, иначе после праздников обычные цены выглядели бы скидкой",
     "abs_short": 30000,
     "abs_long": 45000,
-    "abs_ratio": 0.8
+    "abs_ratio": 0.8,
+    "over_max_ratio": 0.5
   }
 }

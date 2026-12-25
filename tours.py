@@ -100,8 +100,8 @@ def run(cfg, data_dir, fetcher=fetch, notify=watch.tg_send, force=False):
         # когда норма известна, потолок без заметной скидки не считается: иначе дешевая страна шлет каждый день
         if not (norm and p <= norm * c["ratio"]) and not (p <= cap and (not norm or p <= norm * c["abs_ratio"])):
             continue
-        if p > c["max_price"]:
-            continue
+        if p > c["max_price"] and not (norm and p <= norm * c["over_max_ratio"]):
+            continue  # дороже потолка за двоих показываем только при исключительной скидке
         ref = norm
         k = f"{j[0]}|{j[2]}|{t['categoryName']}"  # по звездам тура, а не страницы: иначе один тур придет дважды
         prev = sent.get(k)
@@ -198,6 +198,12 @@ def selftest():
     assert go() == 0, "минус 20% к норме: молчим"
     price["v"] = 60000
     assert go() == 2, "минус 40% к норме: шлем"
+    for pr, want in ((120000, 0), (105000, 2)):  # норма 220 000: минус 45% дороже 100к молчим, минус 52% шлем
+        s = watch.load_json(d / "tours_state.json", {})
+        s["sent"], s["hist"] = {}, {k: {(day - timedelta(days=i)).isoformat(): 220000 for i in range(1, 9)} for k in s["hist"]}
+        watch.save_json(d / "tours_state.json", s)
+        price["v"] = pr
+        assert go() == want, f"тур за {pr}"
     assert run(cfg, d, fake) == [], "чаще интервала не ходим"
     print("selftest ok")
 
