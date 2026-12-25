@@ -78,9 +78,14 @@ def run(cfg, data_dir, fetcher=fetch, notify=watch.tg_send):
             except Exception as e:
                 errors.append(f"{sn}-{dn}: {type(e).__name__} {str(e)[:80]}")
                 continue
-            for d, p, med in hits_for(cal, c, today):
-                key = f"RAIL|{src}-{dst}|{d}"
+            for d, p, med in sorted(hits_for(cal, c, today), key=lambda x: x[1]):
+                key, route = f"RAIL|{src}-{dst}|{d}", f"{src}-{dst}"
+                b = state.setdefault("best", {}).get(route)
+                old = (watch.now().date() - timedelta(days=30)).isoformat()
+                if b and b["d"] >= old and p >= b["p"] * 0.97:
+                    continue  # по направлению уже слали не дороже: новая дата с той же ценой не новость
                 if watch.fresh_deal(data_dir, "rail", key, p):
+                    state["best"][route] = {"p": p, "d": today}
                     found.append((p / med, sn, dn, src, dst, d, p, med))
     for e in errors:
         print("Ошибка Туту:", e)

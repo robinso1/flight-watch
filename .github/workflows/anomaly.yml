@@ -17,7 +17,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +37,12 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
         run: python rail.py
+      - name: Hot tours
+        if: always() && steps.bot.outcome != 'skipped'
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python tours.py
       - name: Save state
         run: |
           git config user.name "flight-watch"
@@ -60,3 +66,13 @@ jobs:
           curl -s -m 20 "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TG_CHAT}" \
             --data-urlencode "text=⚠️ Сбой бота (аномалии). Подробности: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null || true
+
+      - name: Запустить следующий час
+        # расписание GitHub срабатывает лишь 3-4 раза в день, поэтому цепочка держит ежечасный ритм сама;
+        # cron выше остается запасным и перезапустит ее, если она оборвется
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 3000
+          gh api repos/${{ github.repository }}/dispatches -f event_type=tick

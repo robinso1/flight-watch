@@ -46,7 +46,14 @@ def tg_send(text, html=False):
         return False
 
     def post(body):
-        urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", urllib.parse.urlencode(body).encode(), timeout=20).read()
+        for i in range(3):
+            try:
+                return urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", urllib.parse.urlencode(body).encode(), timeout=20).read()
+            except Exception as e:
+                # 4xx кроме лимита повторять нет смысла: сработает запасная отправка без разметки
+                if i == 2 or (getattr(e, "code", 500) < 500 and getattr(e, "code", 0) != 429):
+                    raise
+                time.sleep(5 * (i + 1))
 
     base = {"chat_id": chat, "disable_web_page_preview": "true"}
     try:
@@ -493,6 +500,8 @@ def selftest():
     DATA = Path(tempfile.mkdtemp())
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     cfg["hot_rub"], cfg["fire_rub"] = 10000, 7000
+    # в config маршрутов может не быть (поездка закончилась), самопроверке нужны свои
+    cfg["routes"] = cfg["routes"] or [{"name": "LED-EVN", "origin": "LED", "dest": "EVN"}, {"name": "EVN-LED", "origin": "EVN", "dest": "LED"}]
     if cfg.get("combo"):
         cfg["combo"]["hot_rub"], cfg["combo"]["fire_rub"] = 15000, 11000
     for r in cfg["routes"]:

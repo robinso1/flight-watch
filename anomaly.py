@@ -43,6 +43,7 @@ DEFAULTS = {
     "one_way": True,
     "max_changes": 1,        # не больше одной пересадки
     "ratio": 0.5,            # аномалия: цена не выше 50% от нормы направления
+    "snapshot_ratio": 0.2,   # порог, пока норма считается по текущей выдаче, а не по истории
     "fire_ratio": 0.35,      # очень горящая: не выше 35% от нормы
     "max_price_rub": 30000,  # отсекаем дорогие направления, где 50% все равно дорого
     "min_days": 7,           # сколько дней истории нужно для устойчивой нормы
@@ -194,6 +195,8 @@ def run(c, token, data_dir, offers, notify, fetch=None):
         sd = c.get("strict_dests", {}).get(dest)
         if sd:
             limit = min(limit, sd["ratio"])
+        if src == "выдача" and gk not in priority:
+            limit = min(limit, c["snapshot_ratio"])  # истории по направлению еще мало: только очень глубокая скидка
         cap = c["max_price_rub"] if gk not in priority else max(c["max_price_rub"], 1)
         ab = c.get("abs_rub", {}).get(gk)
         if ab:
