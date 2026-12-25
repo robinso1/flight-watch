@@ -71,7 +71,7 @@ jobs:
     # расписание GitHub срабатывает лишь 3-4 раза в день, поэтому цепочка держит ежечасный ритм сама;
     # cron выше остается запасным и перезапустит ее, если она оборвется
     needs: check
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
