@@ -17,13 +17,13 @@
    "2026-12-25": 81766
   },
   "moscow|egypt|4*|short": {
-   "2026-12-25": 81337
+   "2026-12-25": 75688
   },
   "moscow|egypt|5*|long": {
    "2026-12-25": 93478
   },
   "moscow|egypt|5*|short": {
-   "2026-12-25": 96819
+   "2026-12-25": 95993
   },
   "moscow|egypt|all|long": {
    "2026-12-25": 78154
@@ -32,13 +32,13 @@
    "2026-12-25": 77565
   },
   "moscow|maldives|4*|long": {
-   "2026-12-25": 265255
+   "2026-12-25": 247071
   },
   "moscow|maldives|5*|long": {
    "2026-12-25": 435297
   },
   "moscow|maldives|5*|short": {
-   "2026-12-25": 457098
+   "2026-12-25": 384609
   },
   "moscow|maldives|all|long": {
    "2026-12-25": 180123
@@ -46,11 +46,20 @@
   "moscow|qatar|4*|long": {
    "2026-12-25": 157178
   },
+  "moscow|qatar|4*|short": {
+   "2026-12-25": 149669
+  },
   "moscow|qatar|5*|long": {
    "2026-12-25": 164493
   },
+  "moscow|qatar|5*|short": {
+   "2026-12-25": 158885
+  },
   "moscow|qatar|all|long": {
    "2026-12-25": 157178
+  },
+  "moscow|qatar|all|short": {
+   "2026-12-25": 145317
   },
   "moscow|seychelles|4*|long": {
    "2026-12-25": 248971
@@ -66,6 +75,15 @@
   },
   "moscow|seychelles|all|short": {
    "2026-12-25": 204425
+  },
+  "moscow|thailand|4*|long": {
+   "2026-12-25": 148751
+  },
+  "moscow|thailand|5*|long": {
+   "2026-12-25": 157874
+  },
+  "moscow|thailand|all|long": {
+   "2026-12-25": 146683
   },
   "moscow|turkey|4*|short": {
    "2026-12-25": 41668
@@ -95,7 +113,7 @@
    "2026-12-25": 138149
   },
   "moscow|vietnam|5*|long": {
-   "2026-12-25": 165627
+   "2026-12-25": 152401
   },
   "moscow|vietnam|all|long": {
    "2026-12-25": 137637
@@ -107,13 +125,13 @@
    "2026-12-25": 154120
   },
   "saint_petersburg|egypt|4*|long": {
-   "2026-12-25": 112594
+   "2026-12-25": 105054
   },
   "saint_petersburg|egypt|5*|long": {
    "2026-12-25": 127060
   },
   "saint_petersburg|egypt|all|long": {
-   "2026-12-25": 112594
+   "2026-12-25": 102026
   },
   "saint_petersburg|indonesia|4*|long": {
    "2026-12-25": 174355
@@ -133,11 +151,14 @@
   "saint_petersburg|maldives|all|long": {
    "2026-12-25": 287781
   },
+  "saint_petersburg|qatar|4*|long": {
+   "2026-12-25": 204367
+  },
   "saint_petersburg|qatar|5*|long": {
-   "2026-12-25": 272089
+   "2026-12-25": 216636
   },
   "saint_petersburg|qatar|all|long": {
-   "2026-12-25": 211709
+   "2026-12-25": 193609
   },
   "saint_petersburg|seychelles|4*|long": {
    "2026-12-25": 334123
@@ -146,7 +167,7 @@
    "2026-12-25": 334123
   },
   "saint_petersburg|thailand|4*|long": {
-   "2026-12-25": 169959
+   "2026-12-25": 168473
   },
   "saint_petersburg|thailand|5*|long": {
    "2026-12-25": 175441
@@ -176,12 +197,12 @@
    "2026-12-25": 175110
   },
   "saint_petersburg|vietnam|5*|long": {
-   "2026-12-25": 192090
+   "2026-12-25": 187002
   },
   "saint_petersburg|vietnam|all|long": {
    "2026-12-25": 170180
   }
  },
- "last": 1798196196.742222,
+ "last": 1798208782.068431,
  "sent": {}
 }
