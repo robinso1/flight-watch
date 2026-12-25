@@ -267,7 +267,7 @@ def selftest():
     for _ in range(6):
         assert go(tour_text=tt(34000)) == 0 and go(tour_text=tt(30000, "Аланья")) == 0
     assert go(tour_text=tt(24000)) == 1, "тур на 29% дешевле"
-    assert go(tour_text=tt(10000, "Аланья")) == 0, "Анталья выключена"
+    assert go(tour_text=tt(20000, "Аланья")) == 1, "для туров включены все курорты"
     print("selftest ok")
 
 

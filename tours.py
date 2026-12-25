@@ -36,12 +36,14 @@ def fetch(path):
 
 
 def countries(d, c):
-    """Доступные безвизовые страны: визу смотрим по отметкам самого Sletat."""
+    """Доступные страны, кроме тех, где нужна виза в посольстве. Визу смотрим по отметкам самого Sletat."""
     f = d["searchFormStore"]
     alias = {x["id"]: x["alias"] for x in f["availableCountries"] if x.get("isAvailable")}
-    return [(alias[x["countryId"]], x["countryName"], bool(x.get("isAirportVisa"))) for x in f["countriesStatistic"]
+    return [(alias[x["countryId"]], x["countryName"],
+             "🛂 Нужна электронная виза" if x.get("proVisa") else
+             "🛂 Виза по прилету, может быть платной" if x.get("isAirportVisa") else "🛂 Виза: не нужна") for x in f["countriesStatistic"]
             if x["countryId"] in alias and alias[x["countryId"]] not in c["skip_countries"]
-            and not (x.get("isVisa") or x.get("isShengen") or x.get("proVisa"))]
+            and not (x.get("isVisa") or x.get("isShengen"))]
 
 
 def good(t, c):
@@ -98,7 +100,7 @@ def run(cfg, data_dir, fetcher=fetch, notify=watch.tg_send, force=False):
         past = [v for d, v in hist.get(key, {}).items() if d != today and d >= c["hist_from"]]
         norm = statistics.median(past) if len(past) >= c["min_days"] else None
         # когда норма известна, потолок без заметной скидки не считается: иначе дешевая страна шлет каждый день
-        if not (norm and p <= norm * c["ratio"]) and not (p <= cap and (not norm or p <= norm * c["abs_ratio"])):
+        if not (norm and p <= norm * c["ratio"]) and not (p <= cap and j[2] not in c["norm_only"] and (not norm or p <= norm * c["abs_ratio"])):
             continue
         if p > c["max_price"] and not (norm and p <= norm * c["over_max_ratio"]):
             continue  # дороже потолка за двоих показываем только при исключительной скидке
@@ -152,7 +154,7 @@ def text(best):
                  f"Обычно от {msg.money(ref)} · скидка {round((1 - ratio) * 100)}%" if ref else "Очень низкая цена для тура на двоих",
                  f"🏨 {msg.esc(t['hotelName'])}, {msg.esc(t['categoryName'])}{rate}",
                  f"🍽 {msg.esc(t.get('mealName') or 'питание не указано')}",
-                 "🛂 Виза по прилету, может быть платной" if j[4] else "🛂 Виза: не нужна",
+                 j[4],
                  f"🔎 {msg.a(t['hotelSitePath'], 'отель')} · {msg.a(BASE + j[0] + '/' + j[2] + '/' + j[5], 'все горящие туры сюда')}"]
         out.append("\n".join(lines))
     out.append("<i>Горящие туры разбирают быстро: проверьте цену и визу перед оплатой</i>")
@@ -178,15 +180,15 @@ def selftest():
         assert "italy" not in p, "визовая страна не должна запрашиваться"
         return {"searchStore": {"tours": [
             dict(base, newPrice=price["v"], oldPrice=900000, resortName="Дахаб"),
-            dict(base, newPrice=10, oldPrice=1000, resortName="Кемер", hotelId=2),
+            dict(base, newPrice=10, oldPrice=1000, resortName="Санкт-Петербург", hotelId=2),
             dict(base, newPrice=10, oldPrice=1000, resortName="Каир", hotelId=3, fullPriceSuccessCalculate=False)]}}
 
     go = lambda: len(run(cfg, d, fake, force=True))
     assert go() == 0, "большая «старая цена» сама по себе не повод"
-    price["v"] = 44000
+    price["v"] = 36000
     assert go() == 2, "ниже потолка: по одному на город"
     assert go() == 0, "повтора нет"
-    price["v"] = 40000
+    price["v"] = 33000
     assert go() == 2, "стало дешевле: шлем снова"
     # норма по истории
     s = watch.load_json(d / "tours_state.json", {})
