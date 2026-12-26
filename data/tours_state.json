@@ -78,17 +78,26 @@
    "2026-12-25": 247071,
    "2026-12-26": 211128
   },
+  "moscow|maldives|4*|short": {
+   "2026-12-26": 245032
+  },
   "moscow|maldives|5*|long": {
    "2026-12-25": 415044,
    "2026-12-26": 342238
   },
   "moscow|maldives|5*|short": {
    "2026-12-25": 384609,
-   "2026-12-26": 383505
+   "2026-12-26": 251125
   },
   "moscow|maldives|all|long": {
    "2026-12-25": 180123,
    "2026-12-26": 182046
+  },
+  "moscow|mauritius|5*|long": {
+   "2026-12-26": 371315
+  },
+  "moscow|mauritius|all|long": {
+   "2026-12-26": 271314
   },
   "moscow|qatar|4*|long": {
    "2026-12-25": 157178,
@@ -120,6 +129,9 @@
   "moscow|russia|5*|short": {
    "2026-12-26": 46996
   },
+  "moscow|russia|all|long": {
+   "2026-12-26": 14492
+  },
   "moscow|russia|all|short": {
    "2026-12-26": 10171
   },
@@ -142,7 +154,7 @@
    "2026-12-25": 204425
   },
   "moscow|sri_lanka|4*|long": {
-   "2026-12-26": 175242
+   "2026-12-26": 173199
   },
   "moscow|sri_lanka|5*|long": {
    "2026-12-26": 178844
@@ -245,7 +257,7 @@
   },
   "saint_petersburg|egypt|4*|long": {
    "2026-12-25": 105054,
-   "2026-12-26": 103866
+   "2026-12-26": 102589
   },
   "saint_petersburg|egypt|5*|long": {
    "2026-12-25": 127060,
@@ -260,7 +272,7 @@
    "2026-12-26": 95945
   },
   "saint_petersburg|egypt|all|short": {
-   "2026-12-26": 103238
+   "2026-12-26": 102046
   },
   "saint_petersburg|georgia|4*|long": {
    "2026-12-26": 101767
@@ -272,7 +284,7 @@
    "2026-12-26": 122299
   },
   "saint_petersburg|georgia|5*|short": {
-   "2026-12-26": 173725
+   "2026-12-26": 156598
   },
   "saint_petersburg|georgia|all|long": {
    "2026-12-26": 101767
@@ -306,12 +318,21 @@
    "2026-12-25": 382053,
    "2026-12-26": 350239
   },
+  "saint_petersburg|maldives|5*|short": {
+   "2026-12-26": 560933
+  },
   "saint_petersburg|maldives|all|long": {
    "2026-12-25": 287781,
    "2026-12-26": 265026
   },
+  "saint_petersburg|mauritius|4*|long": {
+   "2026-12-26": 427933
+  },
   "saint_petersburg|mauritius|5*|long": {
    "2026-12-26": 478682
+  },
+  "saint_petersburg|mauritius|all|long": {
+   "2026-12-26": 427933
   },
   "saint_petersburg|qatar|4*|long": {
    "2026-12-25": 204367,
@@ -425,6 +446,6 @@
    "2026-12-26": 191059
   }
  },
- "last": 1798291175.763379,
+ "last": 1798303429.090835,
  "sent": {}
 }
