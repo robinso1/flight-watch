@@ -168,7 +168,7 @@ def run(cfg, data_dir, get=http, llm=ask, notify=watch.tg_send):
                         continue  # этот билет уже прислал поиск аномалий
                     name = msg.esc(d.get("to_name") or msg.city_of(to, cities) or to)
                     add(f"F|{o}|{to}|{'rt' if rt else 'ow'}", price, score, [
-                        f"✈️ <b>{msg.CITY_RU[o]} {'⇄' if rt else '→'} {name}</b> {msg.flag(cities[to]['c'])}",
+                        f"✈️ <b>{msg.CITY_RU[o]} ({o}) {'⇄' if rt else '→'} {name} ({to})</b> {msg.flag(cities[to]['c'])}",
                         f"📅 {msg.esc(d.get('when') or 'даты в посте')} (пост от {msg.date_short(part[int(d['id'])]['d'])})",
                         f"💰 <b>{msg.money(price)}</b> на человека {'туда-обратно' if rt else 'в одну сторону'}, {msg.money(price * 2)} на двоих",
                         *([f"Обычно от {msg.money(base)} · скидка {round((1 - score) * 100)}%"] if base else []),

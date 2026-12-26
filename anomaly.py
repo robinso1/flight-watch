@@ -87,7 +87,7 @@ def fetch_latest(token, c, origin, destination=None):
 
 
 def city_names(data_dir):
-    """Названия городов: качаем cities.json раз в неделю."""
+    """Названия городов и аэропортов по-русски: качаем раз в неделю."""
     path = data_dir / "cities.json"
     try:
         fresh = (date.today() - date.fromtimestamp(path.stat().st_mtime)).days < 7
@@ -95,8 +95,14 @@ def city_names(data_dir):
         fresh = False
     if not fresh:
         try:
-            raw = api_get("http://api.travelpayouts.com/data/cities.json")
-            names = {x["code"]: {"n": (x.get("name_translations") or {}).get("ru") or x.get("name"), "c": x.get("country_code")} for x in raw}
+            base = "https://api.travelpayouts.com/data/ru/"
+            raw, ports = api_get(base + "cities.json"), api_get(base + "airports.json")
+            ru = lambda x: (x.get("name") or "").replace("ё", "е").replace("Ё", "Е")
+            names = {x["code"]: {"n": ru(x), "c": x.get("country_code")} for x in raw}
+            for x in ports:  # DME: "Москва, Домодедово"
+                town = names.get(x.get("city_code"))
+                if town and x.get("flightable") and x["code"] not in names:
+                    names[x["code"]] = {"n": f"{town['n']}, {ru(x)}", "c": x.get("country_code")}
             path.write_text(json.dumps(names, ensure_ascii=False), encoding="utf-8")
         except Exception as e:
             print("Не удалось обновить cities.json:", type(e).__name__)
@@ -332,12 +338,11 @@ def rt_text(c, pairs, cities):
     for p in pairs:
         origin, dest = p["gk"].split("-")
         o, b = p["out"], p["back"]
-        name = msg.city_of(dest, cities) or dest
         pct = round((1 - p["total"] / p["norm"]) * 100)
         st = lambda x: "прямой" if not x.get("number_of_changes") else f"{x['number_of_changes']} перес."
         lo = f"https://www.aviasales.ru/search/{origin}{o['depart_date'][8:10]}{o['depart_date'][5:7]}{dest}1"
         lb = f"https://www.aviasales.ru/search/{dest}{b['depart_date'][8:10]}{b['depart_date'][5:7]}{origin}1"
-        lines = [msg.route_line(origin, dest, cities, arrow="⇄") + f" <i>{msg.esc(name)}</i>",
+        lines = [msg.route_line(origin, dest, cities, arrow="⇄"),
                  f"📅 {msg.date_short(o['depart_date'])} → {msg.date_short(b['depart_date'])}",
                  f"💰 <b>{msg.money(p['total'])}</b> на человека, {msg.money(p['total'] * pax)} на двоих",
                  f"Туда {msg.money(o['value'])} ({st(o)}), обратно {msg.money(b['value'])} ({st(b)})",

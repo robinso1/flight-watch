@@ -16,7 +16,8 @@ SHORT = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "
 
 # страна аэропорта для флажка, когда справочник городов недоступен
 AIRPORT_CC = {"LED": "RU", "MOW": "RU", "KGD": "RU", "SVO": "RU", "DME": "RU", "VKO": "RU", "EVN": "AM", "KUT": "GE", "LWN": "AM", "TBS": "GE"}
-CITY_RU = {"LED": "Санкт-Петербург", "MOW": "Москва", "KGD": "Калининград", "EVN": "Ереван", "KUT": "Кутаиси", "LWN": "Гюмри", "TBS": "Тбилиси"}
+CITY_RU = {"LED": "Санкт-Петербург", "MOW": "Москва", "KGD": "Калининград", "EVN": "Ереван", "KUT": "Кутаиси", "LWN": "Гюмри", "TBS": "Тбилиси",
+           "SVO": "Москва, Шереметьево", "DME": "Москва, Домодедово", "VKO": "Москва, Внуково", "ZIA": "Москва, Жуковский"}
 
 STATUS = {
     "fire": "🚨🔥🚨 <b>ГОРЯЩИЙ БИЛЕТ - БЕРИ СРАЗУ</b> 🚨🔥🚨",
@@ -63,14 +64,20 @@ def city_of(code, cities=None):
     return CITY_RU.get(code)
 
 
+def place(code, cities=None):
+    """'Ереван (EVN)': название по-русски, код в скобках."""
+    name = city_of(code, cities)
+    return esc(f"{name} ({code})" if name else code)
+
+
 def a(url, label):
     return f'<a href="{html.escape(url, quote=True)}">{esc(label)}</a>'
 
 
 def route_line(origin, dest, cities=None, arrow="→"):
     fo, fd = flag(cc_of(origin, cities)), flag(cc_of(dest, cities))
-    left = f"{fo} {origin}".strip()
-    right = f"{dest} {fd}".strip()
+    left = f"{fo} {place(origin, cities)}".strip()
+    right = f"{place(dest, cities)} {fd}".strip()
     return f"<b>{left} {arrow} {right}</b>"
 
 
@@ -120,10 +127,7 @@ def deal(kind, origin, dest, date_iso, price, *, norm=None, prev=None, stops=Non
          carrier=None, visa=None, links=(), found_at=None, cities=None, priority=False, cache_note=False, cost_lines=()):
     """Один билет в одну сторону: аномалия, низкая цена, падение цены."""
     head = [STATUS[kind], ""]
-    names = [city_of(origin, cities), city_of(dest, cities)]
     route = [route_line(origin, dest, cities)]
-    if all(names):
-        route.append(f"<i>{esc(names[0])} → {esc(names[1])}</i>")
     if priority:
         route.append("<i>⭐ приоритетное направление</i>")
 
@@ -151,8 +155,7 @@ def deal(kind, origin, dest, date_iso, price, *, norm=None, prev=None, stops=Non
 def roundtrip(kind, out, back, total, *, links_out=(), links_back=(), cities=None, prev=None, note=None):
     """Туда-обратно. out/back: dict(origin, dest, date, price, carrier, dep_time, stops)."""
     same = out["date"] == back["date"]
-    cc = lambda c: cc_of(c, cities)
-    title = f"{flag(cc(out['origin']))} {out['origin']} ⇄ {out['dest']} {flag(cc(out['dest']))}".strip()
+    title = route_line(out["origin"], out["dest"], cities, arrow="⇄")
     dates = date_long(out["date"]) if same else f"{date_short(out['date'])} → {date_short(back['date'])} {back['date'][:4]}"
     main = [f"📅 {dates}", f"💰 <b>{money(total)}</b> туда-обратно"]
     if prev and prev > total:
@@ -182,7 +185,7 @@ def roundtrip(kind, out, back, total, *, links_out=(), links_back=(), cities=Non
             ls = [a(u, t) for t, u in pairs if u]
             if ls:
                 rows.append(f"{label}: " + " · ".join(ls))
-    return _join([[STATUS[kind]], [f"<b>{title}</b>"], main, leg("Туда", out), leg("Обратно", back), summary, rows])
+    return _join([[STATUS[kind]], [title], main, leg("Туда", out), leg("Обратно", back), summary, rows])
 
 
 def digest(head, routes, pair=None, carriers=None, unpriced=None, cities=None, pair_links=None):
