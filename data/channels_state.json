@@ -2,8 +2,8 @@
  "fail": 0,
  "last": {
   "piratesru": 41327,
-  "turs_sale": 60506,
-  "vandroukiru": 41768
+  "turs_sale": 60509,
+  "vandroukiru": 41769
  },
  "sent": {},
  "tours": {
@@ -629,6 +629,10 @@
    [
     "2026-12-30",
     30300
+   ],
+   [
+    "2026-12-31",
+    26500
    ]
   ],
   "MOW|Бали": [
